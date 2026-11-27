@@ -1,0 +1,41 @@
+<group name="mini_soc,email_security,">
+  <rule id="110101" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="kind" type="pcre2">^message$</field>
+    <field name="dmarc" type="pcre2">^fail$</field>
+    <field name="delivery" type="pcre2">^delivered$</field>
+    <description>DMARC failure reached inbox</description>
+  </rule>
+  <rule id="110102" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="kind" type="pcre2">^message$</field>
+    <field name="dmarc" type="pcre2">^pass$</field>
+    <field name="delivery" type="pcre2">^delivered$</field>
+    <field name="sender_external" type="pcre2">^yes$</field>
+    <field name="identity_match" type="pcre2">^protected_name$</field>
+    <field name="reply_mismatch" type="pcre2">^yes$</field>
+    <description>External impersonation indicator</description>
+  </rule>
+  <rule id="110103" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="kind" type="pcre2">^message$</field>
+    <field name="attachment_verdict" type="pcre2">^malicious$</field>
+    <field name="delivery" type="pcre2">^quarantined$</field>
+    <description>Attachment flagged by sandbox</description>
+  </rule>
+  <rule id="110104" level="12">
+    <decoded_as>json</decoded_as>
+    <field name="kind" type="pcre2">^url_click$</field>
+    <field name="url_verdict" type="pcre2">^malicious$</field>
+    <field name="click_result" type="pcre2">^allowed$</field>
+    <description>User clicked link with malicious verdict</description>
+  </rule>
+  <rule id="110105" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="kind" type="pcre2">^mailbox_audit$</field>
+    <field name="operation" type="pcre2">^forwarding_enabled$</field>
+    <field name="forwarding_scope" type="pcre2">^external$</field>
+    <field name="approved_change" type="pcre2">^no$</field>
+    <description>External mailbox forwarding observed</description>
+  </rule>
+</group>

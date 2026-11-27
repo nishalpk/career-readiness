@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CybSec | Email Security Operations</title>
+  <link rel="stylesheet" href="console.css">
+  <script src="soc.js" defer></script>
+  <script src="console.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="mark" aria-hidden="true">◆</span><div>CybSec<span>Security Operations</span></div></div>
+    <nav aria-label="SOC console">
+      <button type="button" data-view="alerts">Alert queue</button>
+      <button type="button" data-view="incidents">Incidents</button>
+      <button type="button" data-view="lab">Lab &amp; architecture</button>
+    </nav>
+    <div class="sidebar-foot"><span class="dot"></span> Local lab</div>
+  </aside>
+  <main id="main">
+    <header class="top"><span>Email security</span><div>
+      <button type="button" class="button" data-action="import">Import JSONL</button>
+      <button type="button" class="button primary" data-action="demo">Generate demo alerts</button>
+    </div></header>
+    <section id="screen" aria-label="SOC workspace"></section>
+  </main>
+  <div id="feedback" role="status" aria-live="polite"></div>
+  <input type="file" id="file" accept=".json,.jsonl,.ndjson" hidden>
+</body>
+</html>
